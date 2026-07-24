@@ -17,6 +17,13 @@ README) from `templates/page-template.html`, included in this repo — every
 gradient, card and text run is real vector/embedded-text content, not a
 rasterized image, once opened in any PDF viewer.
 
+Part of a small family of Claude Code skills for turning designs into real,
+editable office files instead of screenshots-in-disguise:
+[pptx-builder-skill](https://github.com/Julien339/pptx-builder-skill)
+(PowerPoint), [docx-builder-skill](https://github.com/Julien339/docx-builder-skill)
+(Word), and [template-filler-skill](https://github.com/Julien339/template-filler-skill)
+(fills an *existing* pptx/docx template instead of building a new one).
+
 ## Why this one
 
 This skill targets absolute-position, print-perfect layouts — flyers,
