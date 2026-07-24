@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Pipeline output (generated documents, never source-controlled)
+*.pdf
+work/
+*/pages.json
+*/images/
+*/preview/
+
+# OS cruft
+.DS_Store
+Thumbs.db

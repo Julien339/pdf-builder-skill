@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e5e7eb; font-family: Arial, sans-serif; padding: 40px; }
+  .page {
+    width: 816px; height: 1056px; position: relative; overflow: hidden;
+    background: #ffffff; margin-bottom: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .abs { position: absolute; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: cover -->
+<section class="page">
+  <div class="abs" data-pdf="background" style="left:0;top:0;width:816px;height:1056px;background:linear-gradient(160deg,#1e3a8a,#3b82f6);"></div>
+  <div class="abs" data-pdf="rect" style="left:64px;top:80px;width:56px;height:8px;background:#facc15;"></div>
+  <div class="abs" data-pdf="text" style="left:64px;top:420px;width:680px;height:180px;color:#ffffff;font-size:48px;font-weight:700;line-height:1.15;">
+    Rapport Annuel <span style="color:#facc15;">2026</span>
+  </div>
+  <div class="abs" data-pdf="text" style="left:64px;top:560px;width:600px;height:50px;color:#dbeafe;font-size:20px;font-weight:400;">
+    Performance, croissance et perspectives stratégiques
+  </div>
+  <div class="abs" data-pdf="text" style="left:64px;top:960px;width:600px;height:30px;color:#93c5fd;font-size:14px;">
+    Direction Générale &middot; Juillet 2026
+  </div>
+</section>
+
+<!-- PAGE 2: KPI cards -->
+<section class="page">
+  <div class="abs" data-pdf="background" style="left:0;top:0;width:816px;height:1056px;background:#f8fafc;"></div>
+  <div class="abs" data-pdf="text" style="left:64px;top:56px;width:600px;height:44px;color:#0f172a;font-size:28px;font-weight:700;">
+    Indicateurs clés
+  </div>
+  <div class="abs" data-pdf="rect" style="left:64px;top:106px;width:56px;height:4px;background:#3b82f6;"></div>
+
+  <div class="abs" data-pdf="rect" style="left:64px;top:150px;width:340px;height:160px;background:#ffffff;border-top:1px solid #e2e8f0;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);"></div>
+  <div class="abs" data-pdf="text" style="left:88px;top:174px;width:280px;height:30px;color:#64748b;font-size:14px;font-weight:600;">CHIFFRE D'AFFAIRES</div>
+  <div class="abs" data-pdf="text" style="left:88px;top:206px;width:280px;height:56px;color:#0f172a;font-size:36px;font-weight:700;">12,4 M€</div>
+  <div class="abs" data-pdf="text" style="left:88px;top:266px;width:280px;height:26px;color:#16a34a;font-size:14px;font-weight:600;">&#9650; +18% vs 2025</div>
+
+  <div class="abs" data-pdf="rect" style="left:428px;top:150px;width:324px;height:160px;background:#ffffff;border-top:1px solid #e2e8f0;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);"></div>
+  <div class="abs" data-pdf="text" style="left:452px;top:174px;width:270px;height:30px;color:#64748b;font-size:14px;font-weight:600;">NOUVEAUX CLIENTS</div>
+  <div class="abs" data-pdf="text" style="left:452px;top:206px;width:270px;height:56px;color:#0f172a;font-size:36px;font-weight:700;">386</div>
+  <div class="abs" data-pdf="text" style="left:452px;top:266px;width:270px;height:26px;color:#16a34a;font-size:14px;font-weight:600;">&#9650; +9% vs 2025</div>
+
+  <div class="abs" data-pdf="rect" style="left:64px;top:340px;width:688px;height:1px;background:#e2e8f0;"></div>
+  <div class="abs" data-pdf="text" style="left:64px;top:370px;width:688px;height:200px;color:#334155;font-size:16px;line-height:1.6;">
+    La croissance du chiffre d'affaires est portée par l'international.<br>
+    L'acquisition de nouveaux clients confirme l'efficacité de la stratégie commerciale 2025.<br>
+    La marge est sous pression du fait de la hausse des coûts logistiques.
+  </div>
+</section>
+
+<!-- PAGE 3: comparison table -->
+<section class="page">
+  <div class="abs" data-pdf="background" style="left:0;top:0;width:816px;height:1056px;background:#ffffff;"></div>
+  <div class="abs" data-pdf="text" style="left:64px;top:56px;width:600px;height:44px;color:#0f172a;font-size:28px;font-weight:700;">
+    Comparatif régional
+  </div>
+  <div class="abs" data-pdf="rect" style="left:64px;top:106px;width:56px;height:4px;background:#3b82f6;"></div>
+
+  <table class="abs" data-pdf="table" style="left:64px;top:150px;width:688px;height:220px;border-collapse:collapse;font-size:14px;">
+    <tr>
+      <th style="background:#1e3a8a;color:#ffffff;padding:12px;text-align:left;">Région</th>
+      <th style="background:#1e3a8a;color:#ffffff;padding:12px;text-align:right;">CA 2025</th>
+      <th style="background:#1e3a8a;color:#ffffff;padding:12px;text-align:right;">CA 2026</th>
+      <th style="background:#1e3a8a;color:#ffffff;padding:12px;text-align:right;">Croissance</th>
+    </tr>
+    <tr>
+      <td style="background:#f8fafc;color:#0f172a;padding:12px;text-align:left;">France</td>
+      <td style="background:#f8fafc;color:#0f172a;padding:12px;text-align:right;">5,2 M€</td>
+      <td style="background:#f8fafc;color:#0f172a;padding:12px;text-align:right;">5,8 M€</td>
+      <td style="background:#f8fafc;color:#16a34a;padding:12px;text-align:right;">+11,5%</td>
+    </tr>
+    <tr>
+      <td style="background:#ffffff;color:#0f172a;padding:12px;text-align:left;">Europe</td>
+      <td style="background:#ffffff;color:#0f172a;padding:12px;text-align:right;">3,1 M€</td>
+      <td style="background:#ffffff;color:#0f172a;padding:12px;text-align:right;">4,0 M€</td>
+      <td style="background:#ffffff;color:#16a34a;padding:12px;text-align:right;">+29,0%</td>
+    </tr>
+    <tr>
+      <td style="background:#f8fafc;color:#0f172a;padding:12px;text-align:left;">International</td>
+      <td style="background:#f8fafc;color:#0f172a;padding:12px;text-align:right;">1,8 M€</td>
+      <td style="background:#f8fafc;color:#0f172a;padding:12px;text-align:right;">2,6 M€</td>
+      <td style="background:#f8fafc;color:#16a34a;padding:12px;text-align:right;">+44,4%</td>
+    </tr>
+  </table>
+</section>
+
+</body>
+</html>

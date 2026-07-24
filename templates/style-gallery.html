@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Style de la présentation</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --border: #e2e4e9;
+    --text: #1b1e24;
+    --muted: #6b7280;
+    --accent: #4f5b93;
+    --accent-soft: #eceefa;
+    --shadow: 0 1px 2px rgba(20,22,30,0.04), 0 8px 24px rgba(20,22,30,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12141a;
+      --surface: #1a1d24;
+      --border: #2a2e38;
+      --text: #eef0f3;
+      --muted: #9aa1ac;
+      --accent: #8791c4;
+      --accent-soft: #23273a;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12141a; --surface: #1a1d24; --border: #2a2e38; --text: #eef0f3;
+    --muted: #9aa1ac; --accent: #8791c4; --accent-soft: #23273a;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f6f8; --surface: #ffffff; --border: #e2e4e9; --text: #1b1e24;
+    --muted: #6b7280; --accent: #4f5b93; --accent-soft: #eceefa;
+    --shadow: 0 1px 2px rgba(20,22,30,0.04), 0 8px 24px rgba(20,22,30,0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", system-ui, Roboto, sans-serif;
+    padding: 48px 32px 72px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  .page-head { max-width: 640px; margin-bottom: 44px; }
+  .eyebrow {
+    display: block; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 600; font-size: 34px; line-height: 1.15; margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  .page-head p {
+    margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.6; max-width: 58ch;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .card:focus-within, .card:focus, .card:hover { outline: none; border-color: var(--accent); }
+
+  .card-head { display: flex; align-items: baseline; gap: 10px; }
+  .letter {
+    font-family: Georgia, serif; font-weight: 700; font-size: 15px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-head h2 { font-size: 16.5px; font-weight: 600; margin: 0; }
+  .vibe { font-size: 13px; color: var(--muted); line-height: 1.5; margin: -6px 0 0; }
+
+  .mock {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: 6px; overflow: hidden; border: 1px solid var(--border);
+  }
+  .mock .el { position: absolute; }
+
+  .specs { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .swatches { display: flex; gap: 5px; }
+  .swatch {
+    width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.08);
+  }
+  .radius-tag {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+    font-size: 11px; color: var(--muted); white-space: nowrap;
+  }
+
+  /* --- A: Corporate Blue --- */
+  .mock--a { background: #f8fafc; }
+  .mock--a .bar { left: 8%; top: 14%; width: 46%; height: 12%; background: #1e3a8a; }
+  .mock--a .accent { left: 8%; top: 30%; width: 14%; height: 4%; background: #facc15; }
+  .mock--a .kcard {
+    left: 8%; top: 50%; width: 84%; height: 34%; background: #ffffff;
+    border-radius: 6px; border-top: 2px solid #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .mock--a .kline { left: 12%; top: 58%; width: 30%; height: 8%; background: #64748b; opacity: 0.5; }
+  .mock--a .knum { left: 12%; top: 68%; width: 22%; height: 10%; background: #0f172a; }
+
+  /* --- B: Minimal Mono --- */
+  .mock--b { background: #ffffff; }
+  .mock--b .bar { left: 8%; top: 14%; width: 50%; height: 10%; background: #111111; }
+  .mock--b .accent { left: 8%; top: 27%; width: 10%; height: 3%; background: #ef4444; }
+  .mock--b .rule1 { left: 8%; top: 46%; width: 84%; height: 1px; background: #111111; }
+  .mock--b .rule2 { left: 8%; top: 72%; width: 84%; height: 1px; background: #111111; }
+  .mock--b .txt { left: 8%; top: 54%; width: 60%; height: 6%; background: #4b5563; opacity: 0.6; }
+  .mock--b .txt2 { left: 8%; top: 62%; width: 44%; height: 6%; background: #4b5563; opacity: 0.6; }
+
+  /* --- C: Vibrant Gradient --- */
+  .mock--c { background: linear-gradient(120deg, #7c3aed, #ec4899); }
+  .mock--c .glass {
+    left: 8%; top: 20%; width: 62%; height: 30%;
+    background: rgba(255,255,255,0.16); border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .mock--c .gline { left: 13%; top: 30%; width: 40%; height: 8%; background: rgba(255,255,255,0.85); }
+  .mock--c .pill {
+    left: 8%; top: 58%; width: 26%; height: 12%; background: #fbbf24; border-radius: 999px;
+  }
+
+  /* --- D: Dark Elegant --- */
+  .mock--d { background: #0f172a; }
+  .mock--d .card2 {
+    left: 12%; top: 22%; width: 76%; height: 56%; background: #1e293b; border-radius: 8px;
+  }
+  .mock--d .dot1 {
+    left: calc(12% + 76% - 14px); top: 18%; width: 12px; height: 12px;
+    background: #d4af37; opacity: 0.7; border-radius: 50%;
+  }
+  .mock--d .dot2 {
+    left: 8%; top: calc(22% + 56% - 8px); width: 12px; height: 12px;
+    background: #d4af37; opacity: 0.7; border-radius: 50%;
+  }
+  .mock--d .dtxt { left: 20%; top: 34%; width: 40%; height: 8%; background: #f1f5f9; opacity: 0.9; }
+  .mock--d .dtxt2 { left: 20%; top: 46%; width: 26%; height: 6%; background: #94a3b8; }
+
+  /* --- E: Soft Pastel --- */
+  .mock--e { background: #fdf4ff; }
+  .mock--e .pcard {
+    left: 8%; top: 20%; width: 84%; height: 58%; background: #ffffff;
+    border-radius: 18px; box-shadow: 0 6px 16px rgba(124,58,237,0.14);
+  }
+  .mock--e .badge {
+    left: 14%; top: 30%; width: 15%; height: 26%; background: #a78bfa; opacity: 0.35; border-radius: 50%;
+  }
+  .mock--e .ptxt { left: 34%; top: 34%; width: 44%; height: 8%; background: #f472b6; opacity: 0.8; }
+  .mock--e .ptxt2 { left: 34%; top: 46%; width: 34%; height: 6%; background: #4c1d95; opacity: 0.5; }
+
+  /* --- F: Bold Tech --- */
+  .mock--f { background: #0b1120; }
+  .mock--f .tcard {
+    left: 8%; top: 22%; width: 84%; height: 56%; background: #111827;
+    border-top: 2px solid #22d3ee;
+  }
+  .mock--f .ttxt { left: 14%; top: 32%; width: 40%; height: 8%; background: #f9fafb; }
+  .mock--f .ttxt2 { left: 14%; top: 44%; width: 60%; height: 5%; background: #9ca3af; }
+  .mock--f .tline { left: 14%; top: 64%; width: 22%; height: 3%; background: #0ea5e9; }
+
+  /* --- G: Consulting Grid --- */
+  .mock--g { background: #ffffff; }
+  .mock--g .gbar { left: 8%; top: 14%; width: 46%; height: 10%; background: #0b2545; }
+  .mock--g .grule { left: 8%; top: 27%; width: 84%; height: 1px; background: #0b2545; }
+  .mock--g .gcell1, .mock--g .gcell2, .mock--g .gcell3 {
+    top: 36%; height: 42%; background: #f4f6f8; border: 1px solid #cfd6de;
+  }
+  .mock--g .gcell1 { left: 8%; width: 25%; }
+  .mock--g .gcell2 { left: 35.5%; width: 25%; }
+  .mock--g .gcell3 { left: 63%; width: 25%; }
+  .mock--g .gnum { left: 11%; top: 42%; width: 19%; height: 14%; background: #c0392b; opacity: 0.85; }
+
+  /* --- H: Coral Studio --- */
+  .mock--h { background: #fff6f0; }
+  .mock--h .hblob1 { left: 62%; top: -18%; width: 55%; height: 90%; border-radius: 50%; background: #ff7a59; opacity: 0.15; }
+  .mock--h .hblob2 { left: -12%; top: 55%; width: 34%; height: 60%; border-radius: 50%; background: #ffd166; opacity: 0.25; }
+  .mock--h .hcard { left: 8%; top: 20%; width: 60%; height: 58%; background: #ffffff; border-radius: 14px; box-shadow: 0 6px 16px rgba(15,61,62,0.10); }
+  .mock--h .hbadge { left: 14%; top: 28%; width: 15%; height: 26%; border-radius: 50%; background: #ff7a59; }
+  .mock--h .htxt { left: 14%; top: 60%; width: 44%; height: 8%; background: #0f3d3e; opacity: 0.85; }
+
+  /* --- I: Emerald Finance --- */
+  .mock--i { background: #ffffff; }
+  .mock--i .ibar { left: 8%; top: 14%; width: 46%; height: 10%; background: #064e3b; }
+  .mock--i .irule { left: 8%; top: 27%; width: 16%; height: 3px; background: #c9a227; }
+  .mock--i .icard { left: 8%; top: 36%; width: 84%; height: 42%; background: #f0fdf4; border: 1px solid #a7d9c4; border-radius: 6px; }
+  .mock--i .itxt { left: 13%; top: 44%; width: 50%; height: 7%; background: #064e3b; opacity: 0.7; }
+  .mock--i .itxt2 { left: 13%; top: 56%; width: 30%; height: 10%; background: #059669; }
+
+  /* --- J: Monochrome Keynote --- */
+  .mock--j { background: #000000; }
+  .mock--j .jtxt { left: 8%; top: 32%; width: 84%; height: 26%; background: #ffffff; }
+  .mock--j .jaccent { left: 8%; top: 62%; width: 14%; height: 5%; background: #0071e3; }
+
+  /* --- K: Sky SaaS --- */
+  .mock--k { background: #f8fafc; }
+  .mock--k .kcard { left: 8%; top: 20%; width: 84%; height: 46%; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 12px rgba(37,99,235,0.12); }
+  .mock--k .ktxt { left: 13%; top: 28%; width: 40%; height: 8%; background: #0f172a; opacity: 0.85; }
+  .mock--k .ktxt2 { left: 13%; top: 40%; width: 55%; height: 6%; background: #64748b; }
+  .mock--k .kpill1 { left: 13%; top: 52%; width: 22%; height: 10%; border-radius: 999px; background: #2563eb; opacity: 0.15; }
+  .mock--k .kpill2 { left: 38%; top: 52%; width: 22%; height: 10%; border-radius: 999px; background: #06b6d4; opacity: 0.18; }
+
+  /* --- L: Terracotta Editorial --- */
+  .mock--l { background: #f7f1e8; }
+  .mock--l .lbar { left: 8%; top: 16%; width: 44%; height: 10%; background: #7c4a3a; }
+  .mock--l .lrule { left: 8%; top: 30%; width: 12%; height: 3px; background: #e8b04b; }
+  .mock--l .ltxt { left: 8%; top: 44%; width: 68%; height: 7%; background: #3a2e28; opacity: 0.55; }
+  .mock--l .ltxt2 { left: 8%; top: 55%; width: 52%; height: 7%; background: #3a2e28; opacity: 0.35; }
+
+  .custom {
+    margin-top: 22px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .custom strong { font-size: 14.5px; }
+  .custom span { color: var(--muted); font-size: 13.5px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card { transition: border-color 120ms ease; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="page-head">
+    <span class="eyebrow">Style de présentation — 12 identités</span>
+    <h1>Choisissez une palette et un langage de formes</h1>
+    <p>
+      Chaque option combine une palette de couleurs et un style de forme
+      cohérent (rayon des angles, motif d'accent) qui sera réutilisé sur
+      toutes les pages du document. Répondez avec une lettre — ou décrivez un
+      ajustement, par exemple « B mais en vert ». A–F couvrent les grands
+      classiques ; G–L s'inspirent de contextes documentaires plus spécifiques
+      (conseil, SaaS, finance, rapport institutionnel, agence créative, éditorial).
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">A</span><h2>Corporate Blue</h2></div>
+      <p class="vibe">Rapports institutionnels, finance, décks d'entreprise.</p>
+      <div class="mock mock--a">
+        <div class="el bar"></div><div class="el accent"></div>
+        <div class="el kcard"></div><div class="el kline"></div><div class="el knum"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#1e3a8a" title="#1e3a8a"></div>
+          <div class="swatch" style="background:#3b82f6" title="#3b82f6"></div>
+          <div class="swatch" style="background:#facc15" title="#facc15"></div>
+          <div class="swatch" style="background:#f8fafc;border-color:#d8dce3" title="#f8fafc"></div>
+        </div>
+        <span class="radius-tag">rayon 12px</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">B</span><h2>Minimal Mono</h2></div>
+      <p class="vibe">Éditorial, conseil, documents techniques ou juridiques.</p>
+      <div class="mock mock--b">
+        <div class="el bar"></div><div class="el accent"></div>
+        <div class="el rule1"></div><div class="el rule2"></div>
+        <div class="el txt"></div><div class="el txt2"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#111111" title="#111111"></div>
+          <div class="swatch" style="background:#4b5563" title="#4b5563"></div>
+          <div class="swatch" style="background:#ef4444" title="#ef4444"></div>
+          <div class="swatch" style="background:#f5f5f5;border-color:#d8dce3" title="#f5f5f5"></div>
+        </div>
+        <span class="radius-tag">rayon 0</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">C</span><h2>Vibrant Gradient</h2></div>
+      <p class="vibe">Lancements produit, marketing, pitchs startup.</p>
+      <div class="mock mock--c">
+        <div class="el glass"></div><div class="el gline"></div><div class="el pill"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#7c3aed" title="#7c3aed"></div>
+          <div class="swatch" style="background:#ec4899" title="#ec4899"></div>
+          <div class="swatch" style="background:#fbbf24" title="#fbbf24"></div>
+        </div>
+        <span class="radius-tag">rayon 24px / 999px</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">D</span><h2>Dark Elegant</h2></div>
+      <p class="vibe">Décks de direction, luxe, keynotes et remises de prix.</p>
+      <div class="mock mock--d">
+        <div class="el card2"></div><div class="el dot1"></div><div class="el dot2"></div>
+        <div class="el dtxt"></div><div class="el dtxt2"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#0f172a" title="#0f172a"></div>
+          <div class="swatch" style="background:#1e293b" title="#1e293b"></div>
+          <div class="swatch" style="background:#d4af37" title="#d4af37"></div>
+        </div>
+        <span class="radius-tag">rayon 8px + ronds d'angle</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">E</span><h2>Soft Pastel</h2></div>
+      <p class="vibe">Formation, bien-être, décks internes, associations.</p>
+      <div class="mock mock--e">
+        <div class="el pcard"></div><div class="el badge"></div>
+        <div class="el ptxt"></div><div class="el ptxt2"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#f472b6" title="#f472b6"></div>
+          <div class="swatch" style="background:#a78bfa" title="#a78bfa"></div>
+          <div class="swatch" style="background:#34d399" title="#34d399"></div>
+        </div>
+        <span class="radius-tag">rayon 28px</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">F</span><h2>Bold Tech</h2></div>
+      <p class="vibe">SaaS, revues produit/ingénierie, décks orientés dev.</p>
+      <div class="mock mock--f">
+        <div class="el tcard"></div><div class="el ttxt"></div>
+        <div class="el ttxt2"></div><div class="el tline"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#0ea5e9" title="#0ea5e9"></div>
+          <div class="swatch" style="background:#111827" title="#111827"></div>
+          <div class="swatch" style="background:#22d3ee" title="#22d3ee"></div>
+        </div>
+        <span class="radius-tag">rayon 0</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">G</span><h2>Consulting Grid</h2></div>
+      <p class="vibe">Conseil, comités de pilotage, decks orientés données.</p>
+      <div class="mock mock--g">
+        <div class="el gbar"></div><div class="el grule"></div>
+        <div class="el gcell1"></div><div class="el gcell2"></div><div class="el gcell3"></div>
+        <div class="el gnum"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#0b2545" title="#0b2545"></div>
+          <div class="swatch" style="background:#5b6b82" title="#5b6b82"></div>
+          <div class="swatch" style="background:#c0392b" title="#c0392b"></div>
+        </div>
+        <span class="radius-tag">rayon 0</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">H</span><h2>Coral Studio</h2></div>
+      <p class="vibe">Agences créatives, réseaux sociaux, marketing grand public.</p>
+      <div class="mock mock--h">
+        <div class="el hblob1"></div><div class="el hblob2"></div>
+        <div class="el hcard"></div><div class="el hbadge"></div><div class="el htxt"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#0f3d3e" title="#0f3d3e"></div>
+          <div class="swatch" style="background:#ff7a59" title="#ff7a59"></div>
+          <div class="swatch" style="background:#ffd166" title="#ffd166"></div>
+        </div>
+        <span class="radius-tag">rayon 20px</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">I</span><h2>Emerald Finance</h2></div>
+      <p class="vibe">Banque, assurance, audit, rapports investisseurs.</p>
+      <div class="mock mock--i">
+        <div class="el ibar"></div><div class="el irule"></div>
+        <div class="el icard"></div><div class="el itxt"></div><div class="el itxt2"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#064e3b" title="#064e3b"></div>
+          <div class="swatch" style="background:#059669" title="#059669"></div>
+          <div class="swatch" style="background:#c9a227" title="#c9a227"></div>
+        </div>
+        <span class="radius-tag">rayon 10px</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">J</span><h2>Monochrome Keynote</h2></div>
+      <p class="vibe">Lancement produit, keynote, slides à message unique.</p>
+      <div class="mock mock--j">
+        <div class="el jtxt"></div><div class="el jaccent"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#000000" title="#000000"></div>
+          <div class="swatch" style="background:#0071e3" title="#0071e3"></div>
+          <div class="swatch" style="background:#8e8e93" title="#8e8e93"></div>
+        </div>
+        <span class="radius-tag">rayon 0</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">K</span><h2>Sky SaaS</h2></div>
+      <p class="vibe">SaaS B2B, démo produit, decks investisseurs tech.</p>
+      <div class="mock mock--k">
+        <div class="el kcard"></div><div class="el ktxt"></div><div class="el ktxt2"></div>
+        <div class="el kpill1"></div><div class="el kpill2"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#2563eb" title="#2563eb"></div>
+          <div class="swatch" style="background:#4f46e5" title="#4f46e5"></div>
+          <div class="swatch" style="background:#06b6d4" title="#06b6d4"></div>
+        </div>
+        <span class="radius-tag">rayon 16px / 999px</span>
+      </div>
+    </article>
+
+    <article class="card" tabindex="0">
+      <div class="card-head"><span class="letter">L</span><h2>Terracotta Editorial</h2></div>
+      <p class="vibe">Hôtellerie, lifestyle, associations, rapports chaleureux.</p>
+      <div class="mock mock--l">
+        <div class="el lbar"></div><div class="el lrule"></div>
+        <div class="el ltxt"></div><div class="el ltxt2"></div>
+      </div>
+      <div class="specs">
+        <div class="swatches">
+          <div class="swatch" style="background:#7c4a3a" title="#7c4a3a"></div>
+          <div class="swatch" style="background:#5b6d4f" title="#5b6d4f"></div>
+          <div class="swatch" style="background:#e8b04b" title="#e8b04b"></div>
+        </div>
+        <span class="radius-tag">rayon 14px</span>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="custom">
+    <strong>Vous avez déjà un modèle ?</strong>
+    <span>Envoyez un PDF existant, une charte graphique ou simplement vos couleurs de marque — le style sera adapté au lieu de choisir une lettre ci-dessus.</span>
+  </div>
+
+</div>
+</body>
+</html>
